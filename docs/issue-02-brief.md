@@ -23,10 +23,11 @@ Status: brief ready, draft not started. Target: publish before end of October 20
 
 ## Working titles
 
-- EN: "Can an AI learn to give harmful advice without being taught to?" (decided with Diana,
+- EN: "Can AI learn to give harmful advice without being taught to?" (decided with Diana,
   Oct 2026; earlier drafts: "Can an AI become unrecognizable?", "Can one bad lesson corrupt an AI?",
   "Can you spoil an AI?")
-- ES: "¿Puede una IA aprender a dar consejos dañinos sin que nadie se lo enseñe?" (earlier drafts:
+- ES: "¿Puede la IA aprender a dar consejos dañinos sin que nadie se lo enseñe?" (earlier drafts:
+  "¿Puede una IA aprender a dar consejos dañinos…?",
   "¿Puede la IA volverse irreconocible?", "¿Se puede «malcriar» a una IA?")
 - Avoid "learns on its own after training": the behaviour came from the fine-tuning itself
   (generalization), not from the model learning after deployment.

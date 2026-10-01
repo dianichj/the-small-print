@@ -14,7 +14,8 @@ const { Content } = await render(article);
 const d = article.data;
 
 const tspParagraphs = (d.theSmallPrint ?? '').split(/\n\s*\n/).filter(Boolean);
-const paperParts = [d.paperAuthors, d.paperYear ? `(${d.paperYear})` : null, d.paperTitle, d.paperJournal].filter(Boolean);
+// Strip a trailing period (e.g. "et al.") so joining with '. ' doesn't produce "..".
+const paperParts = [d.paperAuthors, d.paperYear ? `(${d.paperYear})` : null, d.paperTitle, d.paperJournal].filter(Boolean).map(p => p.replace(/\.$/, ''));
 const paperCitation = paperParts.join('. ') + (paperParts.length ? '.' : '');
 const paperHref = d.paperDOI ? `https://doi.org/${d.paperDOI}` : (d.paperURL || null);
 const hasPaperInfo = paperParts.length > 0 || !!paperHref;
@@ -58,6 +59,9 @@ const hasPaperInfo = paperParts.length > 0 || !!paperHref;
     .pdf-body :global(h2:first-child) { margin-top: 0; }
     .pdf-body :global(h3) { font-size: 12.5px; color: var(--text-main); margin-bottom: 0.4rem; margin-top: 1.1rem; font-weight: 600; font-family: var(--sans); }
     .pdf-body :global(p) { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-bottom: 0.75rem; }
+    .pdf-body :global(ul) { list-style: none; padding: 0; margin: 0 0 0.9rem; }
+    .pdf-body :global(li) { position: relative; font-size: 12px; color: var(--text-muted); line-height: 1.7; padding-left: 1.1rem; margin-bottom: 0.45rem; }
+    .pdf-body :global(li)::before { content: ''; position: absolute; left: 0.15rem; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
     .pdf-body :global(strong) { color: var(--text-main); font-weight: 600; }
 
     .pdf-paper-link { border: 0.5px solid var(--rule); padding: 0.6rem 0.75rem; margin-top: 1rem; }
