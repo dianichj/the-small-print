@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-const letters = await getCollection('letters', ({ data }) => !data.draft);
+const letters = await getCollection('letters', ({ data }) => import.meta.env.DEV || !data.draft);
 const issueNumber = (l) => parseInt(l.data.issue.match(/\d+/)?.[0] ?? '0', 10);
 const sorted = [...letters].sort((a, b) => issueNumber(b) - issueNumber(a));
 ---

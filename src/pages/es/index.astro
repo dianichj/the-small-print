@@ -2,13 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-const articles = await getCollection('articlesEs', ({ data }) => !data.draft);
+const articles = await getCollection('articlesEs', ({ data }) => import.meta.env.DEV || !data.draft);
 const issueNumber = (a) => parseInt(a.data.issue.match(/\d+/)?.[0] ?? '0', 10);
 const sorted = [...articles].sort((a, b) => issueNumber(b) - issueNumber(a));
 const featured = sorted[0];
 const rest = sorted.filter(a => a.id !== featured?.id);
 const featuredNumber = featured?.data.issue.match(/\d+/)?.[0];
-const hasLetters = (await getCollection('lettersEs', ({ data }) => !data.draft)).length > 0;
+const hasLetters = (await getCollection('lettersEs', ({ data }) => import.meta.env.DEV || !data.draft)).length > 0;
 
 // Mantenimiento manual: quitar cada entrada de aquí cuando esa edición se publique de verdad
 // (aparecerá sola a través de la colección de arriba).

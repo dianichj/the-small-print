@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  const articles = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
   return articles.map(article => ({
     params: { slug: article.id },
     props: { article },
@@ -20,7 +20,7 @@ const paperCitation = paperParts.join('. ') + (paperParts.length ? '.' : '');
 const paperHref = d.paperDOI ? `https://doi.org/${d.paperDOI}` : (d.paperURL || null);
 const hasPaperInfo = paperParts.length > 0 || !!paperHref;
 const letterEntry = d.letterSlug ? await getEntry('letters', d.letterSlug) : undefined;
-const letter = letterEntry && !letterEntry.data.draft ? letterEntry : undefined;
+const letter = letterEntry && (import.meta.env.DEV || !letterEntry.data.draft) ? letterEntry : undefined;
 const esLink = d.translationSlug ? `/es/articulos/${d.translationSlug}` : '/es';
 const alternateUrls = { en: `/articles/${article.id}/`, es: d.translationSlug ? `/es/articulos/${d.translationSlug}/` : undefined };
 ---

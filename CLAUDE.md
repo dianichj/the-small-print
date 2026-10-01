@@ -53,7 +53,8 @@ to the Spanish articles themselves — see "Voice and style" below.
   - `articleDOI`: only after Diana creates the Zenodo deposit. Never invent one.
   - `draft: true`: set this on any in-progress article file so it's excluded from the homepage,
     its own page, the PDF version and the sitemap (every `getCollection`/`getEntry` call site
-    filters on it; the same applies to letters). Remove the field, or set it to `false`, only when Diana approves publishing.
+    filters on it; the same applies to letters). Drafts *are* shown under `npm run dev` so Diana can
+    preview them locally; they never reach `npm run build` output. Remove the field, or set it to `false`, only when Diana approves publishing.
 
 ## Letters from the editor / Cartas de la editora
 

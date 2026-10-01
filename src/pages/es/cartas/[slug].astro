@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const letters = await getCollection('lettersEs', ({ data }) => !data.draft);
+  const letters = await getCollection('lettersEs', ({ data }) => import.meta.env.DEV || !data.draft);
   return letters.map(letter => ({
     params: { slug: letter.id },
     props: { letter },
@@ -16,7 +16,7 @@ const d = letter.data;
 
 // Solo enlaza el artículo que acompaña si existe y está publicado.
 const article = d.articleSlug ? await getEntry('articlesEs', d.articleSlug) : undefined;
-const articleLink = article && !article.data.draft ? article : undefined;
+const articleLink = article && (import.meta.env.DEV || !article.data.draft) ? article : undefined;
 const enLink = d.translationSlug ? `/letters/${d.translationSlug}` : '/letters';
 const alternateUrls = { es: `/es/cartas/${letter.id}/`, en: d.translationSlug ? `/letters/${d.translationSlug}/` : undefined };
 ---

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('articlesEs', ({ data }) => !data.draft);
+  const articles = await getCollection('articlesEs', ({ data }) => import.meta.env.DEV || !data.draft);
   return articles.map(article => ({
     params: { slug: article.id },
     props: { article },
