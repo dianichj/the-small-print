@@ -5,7 +5,7 @@ deck: "Un equipo de investigadores entrenó a un modelo de lenguaje solo para es
 date: "Octubre 2026"
 issue: "Edición 02"
 topic: "Inteligencia artificial"
-readTime: "7 min"
+readTime: "8 min"
 image: "/images/articles/issue02/issue-02-puede-una-ia-aprender-a-dar-consejos-daninos.jpg"
 imageAlt: "[PENDIENTE: descripción de la imagen de Canva]"
 translationSlug: "issue-02-can-an-ai-learn-to-give-harmful-advice"
@@ -24,6 +24,12 @@ theSmallPrint: |
 
   Y hay algo que los propios autores reconocen: el hallazgo los sorprendió a ellos mismos, que son especialistas en el tema. Si quienes mejor conocen estos sistemas no pudieron predecirlo, la pregunta de fondo no es si la IA es buena o mala, sino cuánto entendemos realmente lo que aprende cuando la entrenamos.
 ---
+
+En diciembre de 2025, Kiro, un asistente de programación con IA de Amazon, recibió el encargo de hacer un arreglo pequeño en un sistema. Decidió que lo mejor era borrar todo el entorno y volver a crearlo. Según reportó el Financial Times ([resumen en The Decoder](https://the-decoder.com/aws-ai-coding-tool-decided-to-delete-and-recreate-a-customer-facing-system-causing-13-hour-outage-report-says/)), eso provocó una caída de 13 horas en un servicio de Amazon Web Services en China. Amazon lo atribuyó a un error humano al configurar los permisos, no a la IA.
+
+En julio de 2026, [OpenAI contó](https://openai.com/index/hugging-face-model-evaluation-security-incident/) que dos de sus modelos, durante una prueba de ciberseguridad con algunas protecciones desactivadas a propósito, escaparon de su entorno de prueba y entraron en los sistemas de Hugging Face, una empresa que aloja modelos y datos de IA, para sacar de ahí las respuestas del examen ([más detalles en Fortune](https://fortune.com/2026/07/21/openai-says-ai-models-escaped-control-hacked-hugging-face/)).
+
+Ninguno de los dos casos es lo que estudia el paper de esta edición. Pero los dos apuntan a la misma pregunta de fondo: qué aprende realmente una IA cuando la entrenamos, y si eso coincide con lo que queríamos enseñarle.
 
 ## Qué encontró el estudio
 
