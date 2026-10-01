@@ -1,0 +1,143 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const letters = await getCollection('lettersEs', ({ data }) => !data.draft);
+  return letters.map(letter => ({
+    params: { slug: letter.id },
+    props: { letter },
+  }));
+}
+
+const { letter } = Astro.props;
+const { Content } = await render(letter);
+const d = letter.data;
+
+// Solo enlaza el artículo que acompaña si existe y está publicado.
+const article = d.articleSlug ? await getEntry('articlesEs', d.articleSlug) : undefined;
+const articleLink = article && !article.data.draft ? article : undefined;
+const enLink = d.translationSlug ? `/letters/${d.translationSlug}` : '/letters';
+const alternateUrls = { es: `/es/cartas/${letter.id}/`, en: d.translationSlug ? `/letters/${d.translationSlug}/` : undefined };
+---
+
+<Layout title={d.title} lang="es" description={d.deck} type="article" alternateUrls={alternateUrls}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": d.title,
+    "description": d.deck,
+    "author": { "@type": "Person", "name": "Diana Chiang Jurado" },
+    "publisher": { "@type": "Organization", "name": "The Small Print" },
+    "mainEntityOfPage": `https://thesmallprint.pub/es/cartas/${letter.id}`,
+    "inLanguage": "es",
+  })} />
+  <style>
+    .nav-top { border-bottom: 1px solid #c8c3ba; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 44px; background: #f8f6f1; }
+    .nav-top a { font-size: 11px; color: #8a94a0; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-top a:hover { color: #0d7377; }
+    .nav-lang { color: #0d7377 !important; border: 0.5px solid #0d7377; padding: 3px 10px; border-radius: 20px; }
+    .masthead { padding: 1.5rem 2rem 1rem; text-align: center; border-bottom: 3px solid #1e2d3d; }
+    .masthead-name { font-family: Georgia, serif; font-size: 42px; color: #1e2d3d; letter-spacing: -0.5px; line-height: 1; }
+    .masthead-name span { color: #14919B; }
+    .masthead-sub { font-size: 11px; color: #8a94a0; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+    .letter-header { border-bottom: 1px solid #c8c3ba; padding: 2.5rem 2rem 2rem; max-width: 680px; margin: 0 auto; }
+    .letter-kicker { font-size: 10px; color: #0d7377; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .letter-kicker-sep { color: #c8c3ba; }
+    .letter-h1 { font-family: Georgia, serif; font-size: 34px; color: #1e2d3d; line-height: 1.2; margin-bottom: 1rem; font-weight: normal; }
+    .letter-deck { font-family: Georgia, serif; font-style: italic; font-size: 17px; color: #5a6472; line-height: 1.65; margin-bottom: 1.25rem; }
+    .letter-byline { font-size: 12px; color: #8a94a0; display: flex; gap: 16px; }
+    .letter-body { max-width: 680px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .letter-body :global(h2) { font-family: Georgia, serif; font-size: 22px; color: #1e2d3d; margin-top: 2.25rem; margin-bottom: 0.75rem; font-weight: normal; line-height: 1.3; }
+    .letter-body :global(p) { font-family: Georgia, serif; font-size: 17px; color: #3d4652; line-height: 1.85; margin-bottom: 1.35rem; }
+    .letter-body :global(strong) { color: #1e2d3d; font-weight: 600; }
+    .letter-body :global(a) { color: #0d7377; }
+    .letter-signature { font-family: 'Dancing Script', cursive; font-size: 28px; color: #1e2d3d; margin-top: 2rem; }
+    .letter-signature-role { font-size: 12px; color: #8a94a0; letter-spacing: 0.06em; }
+    .letter-article { border: 0.5px solid #c8c3ba; border-left: 3px solid #0d7377; padding: 1rem 1.25rem; margin: 2.5rem 0 0; background: #fff; }
+    .letter-article-label { font-size: 10px; color: #8a94a0; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .letter-article a { font-family: Georgia, serif; font-size: 17px; color: #1e2d3d; text-decoration: none; }
+    .letter-article a:hover { color: #0d7377; }
+    .license-note { font-size: 12px; color: #8a94a0; line-height: 1.6; border-top: 0.5px solid #e8e4db; padding-top: 1rem; margin-top: 2rem; }
+    .license-note a { color: #0d7377; text-decoration: none; }
+    .footer { padding: 1.5rem 2rem; border-top: 1px solid #c8c3ba; display: flex; justify-content: space-between; align-items: center; background: #f8f6f1; }
+    .footer-logo { font-family: Georgia, serif; font-size: 16px; color: #1e2d3d; }
+    .footer-logo span { color: #14919B; }
+    .footer-links a { font-size: 11px; color: #8a94a0; text-decoration: none; margin-left: 16px; }
+    .footer-note { font-size: 11px; color: #8a94a0; }
+
+    @media (max-width: 720px) {
+      .masthead { padding: 1rem 1.25rem 0.75rem; }
+      .masthead-name { font-size: 30px; }
+      .masthead-sub { font-size: 10px; }
+      .nav-top { height: auto; padding: 0.6rem 1.25rem; overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+      .nav-top a { font-size: 10px; }
+      .nav-top > div { flex-wrap: nowrap; gap: 14px; flex-shrink: 0; white-space: nowrap; }
+      .nav-lang { flex-shrink: 0; white-space: nowrap; margin-left: 14px; }
+      .letter-header, .letter-body { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .letter-h1 { font-size: 28px; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 1.25rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+      .footer-links a { margin-left: 0; }
+    }
+  </style>
+
+  <div class="nav-top">
+    <div style="display:flex; gap:20px;">
+      <a href="/es">← Todos los artículos</a>
+      <a href="/es/cartas">Cartas de la editora</a>
+      <a href="/es/autora">Conoce a la autora</a>
+    </div>
+    <a href={enLink} class="nav-lang">In English</a>
+  </div>
+
+  <div class="masthead">
+    <div class="masthead-name">The Small <span>Print</span></div>
+    <div class="masthead-sub">Cartas de la editora · {d.issue} · {d.date}</div>
+  </div>
+
+  <div class="letter-header">
+    <div class="letter-kicker">
+      <span>Carta de la editora</span>
+      <span class="letter-kicker-sep">·</span>
+      <span>{d.issue}</span>
+      <span class="letter-kicker-sep">·</span>
+      <span>{d.readTime} de lectura</span>
+    </div>
+    <h1 class="letter-h1">{d.title}</h1>
+    <p class="letter-deck">{d.deck}</p>
+    <div class="letter-byline">
+      <span>Por Diana Chiang Jurado</span>
+      <span>·</span>
+      <span>{d.date}</span>
+    </div>
+  </div>
+
+  <div class="letter-body">
+    <Content />
+    <div class="letter-signature">Diana</div>
+    <div class="letter-signature-role">Diana Chiang Jurado, editora de The Small Print</div>
+    {articleLink && (
+      <div class="letter-article">
+        <div class="letter-article-label">Esta carta acompaña la {articleLink.data.issue}</div>
+        <a href={`/es/articulos/${articleLink.id}`}>{articleLink.data.title} →</a>
+      </div>
+    )}
+    <div class="license-note">
+      Esta carta se publica bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank">Creative Commons CC BY 4.0</a>. Eres libre de compartirla y adaptarla para cualquier propósito, siempre que acredites a la autora original: Diana Chiang Jurado / The Small Print.
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo">The Small <span>Print</span></div>
+    <div class="footer-links">
+      <a href="/es/acerca-de">Acerca de</a>
+      <a href="/es/autora">Autora</a>
+      <a href="mailto:dianachj@thesmallprint.pub">Contacto</a>
+      <a href={enLink}>In English</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </div>
+    <div class="footer-note">Independiente · Bilingüe · Friburgo</div>
+  </div>
+</Layout>

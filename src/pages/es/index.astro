@@ -8,6 +8,7 @@ const sorted = [...articles].sort((a, b) => issueNumber(b) - issueNumber(a));
 const featured = sorted[0];
 const rest = sorted.filter(a => a.id !== featured?.id);
 const featuredNumber = featured?.data.issue.match(/\d+/)?.[0];
+const hasLetters = (await getCollection('lettersEs', ({ data }) => !data.draft)).length > 0;
 
 // Mantenimiento manual: quitar cada entrada de aquí cuando esa edición se publique de verdad
 // (aparecerá sola a través de la colección de arriba).
@@ -123,6 +124,7 @@ const upcoming = [
     <a href="/es" class="nav-section active">Todos los artículos</a>
     <a href="/es/acerca-de" class="nav-section">Acerca de The Small Print</a>
     <a href="/es/autora" class="nav-section">Conoce a la autora</a>
+    {hasLetters && <a href="/es/cartas" class="nav-section">Cartas de la editora</a>}
     <a href="#tsp-section" class="nav-section">The Small Print §</a>
   </div>
 

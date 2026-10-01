@@ -1,0 +1,90 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const letters = await getCollection('lettersEs', ({ data }) => !data.draft);
+const issueNumber = (l) => parseInt(l.data.issue.match(/\d+/)?.[0] ?? '0', 10);
+const sorted = [...letters].sort((a, b) => issueNumber(b) - issueNumber(a));
+---
+
+<Layout title="Cartas de la editora" lang="es" description="Reflexiones personales de Diana Chiang Jurado que acompañan cada edición de The Small Print." alternateUrls={{ en: '/letters/', es: '/es/cartas/' }}>
+  <style>
+    .nav-top { border-bottom: 1px solid #c8c3ba; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 44px; background: #f8f6f1; }
+    .nav-top a { font-size: 11px; color: #8a94a0; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-top a:hover { color: #0d7377; }
+    .nav-lang { color: #0d7377 !important; border: 0.5px solid #0d7377; padding: 3px 10px; border-radius: 20px; }
+    .masthead { padding: 1.5rem 2rem 1rem; text-align: center; border-bottom: 3px solid #1e2d3d; }
+    .masthead-name { font-family: Georgia, serif; font-size: 42px; color: #1e2d3d; letter-spacing: -0.5px; line-height: 1; }
+    .masthead-name span { color: #14919B; }
+    .masthead-sub { font-size: 11px; color: #8a94a0; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+    .letters { max-width: 680px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .letters-h1 { font-family: Georgia, serif; font-size: 32px; color: #1e2d3d; font-weight: normal; margin-bottom: 0.75rem; }
+    .letters-intro { font-size: 16px; color: #5a6472; line-height: 1.7; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #c8c3ba; }
+    .letter-item { padding: 1.25rem 0; border-bottom: 0.5px solid #e8e4db; }
+    .letter-item-meta { font-size: 10px; color: #0d7377; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .letter-item-title { font-family: Georgia, serif; font-size: 21px; line-height: 1.35; margin-bottom: 0.4rem; font-weight: normal; }
+    .letter-item-title a { color: #1e2d3d; text-decoration: none; }
+    .letter-item-title a:hover { color: #0d7377; }
+    .letter-item-deck { font-size: 14px; color: #5a6472; line-height: 1.6; }
+    .letters-empty { font-size: 15px; color: #8a94a0; font-style: italic; }
+    .footer { padding: 1.5rem 2rem; border-top: 1px solid #c8c3ba; display: flex; justify-content: space-between; align-items: center; background: #f8f6f1; }
+    .footer-logo { font-family: Georgia, serif; font-size: 16px; color: #1e2d3d; }
+    .footer-logo span { color: #14919B; }
+    .footer-links a { font-size: 11px; color: #8a94a0; text-decoration: none; margin-left: 16px; }
+    .footer-note { font-size: 11px; color: #8a94a0; }
+
+    @media (max-width: 720px) {
+      .masthead { padding: 1rem 1.25rem 0.75rem; }
+      .masthead-name { font-size: 30px; }
+      .masthead-sub { font-size: 10px; }
+      .nav-top { height: auto; padding: 0.6rem 1.25rem; overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+      .nav-top a { font-size: 10px; }
+      .nav-top > div { flex-wrap: nowrap; gap: 14px; flex-shrink: 0; white-space: nowrap; }
+      .nav-lang { flex-shrink: 0; white-space: nowrap; margin-left: 14px; }
+      .letters { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 1.25rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+      .footer-links a { margin-left: 0; }
+    }
+  </style>
+
+  <div class="nav-top">
+    <div style="display:flex; gap:20px;">
+      <a href="/es">← Todos los artículos</a>
+      <a href="/es/acerca-de">Acerca de</a>
+      <a href="/es/autora">Conoce a la autora</a>
+    </div>
+    <a href="/letters" class="nav-lang">In English</a>
+  </div>
+
+  <div class="masthead">
+    <div class="masthead-name">The Small <span>Print</span></div>
+    <div class="masthead-sub">Del estudio a ti</div>
+  </div>
+
+  <div class="letters">
+    <h1 class="letters-h1">Cartas de la editora</h1>
+    <p class="letters-intro">Los artículos se mantienen cerca del paper. Estas cartas no tienen por qué: aquí escribo, con mi propia voz, sobre lo que cada edición me hizo pensar.</p>
+    {sorted.length === 0 && <p class="letters-empty">La primera carta viene en camino.</p>}
+    {sorted.map(letter => (
+      <div class="letter-item">
+        <div class="letter-item-meta">{letter.data.issue} · {letter.data.date}</div>
+        <h2 class="letter-item-title"><a href={`/es/cartas/${letter.id}`}>{letter.data.title}</a></h2>
+        <p class="letter-item-deck">{letter.data.deck}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo">The Small <span>Print</span></div>
+    <div class="footer-links">
+      <a href="/es/acerca-de">Acerca de</a>
+      <a href="/es/autora">Autora</a>
+      <a href="mailto:dianachj@thesmallprint.pub">Contacto</a>
+      <a href="/letters">In English</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </div>
+    <div class="footer-note">Independiente · Bilingüe · Friburgo</div>
+  </div>
+</Layout>

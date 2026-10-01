@@ -21,6 +21,8 @@ const articleSchema = z.object({
   paperYear: z.string().optional(),
   paperDOI: z.string().optional(),
   paperURL: z.string().optional(),
+  // Filename (no extension) of the same-language letter from the editor that accompanies this issue.
+  letterSlug: z.string().optional(),
 });
 
 const articles = defineCollection({
@@ -33,4 +35,28 @@ const articlesEs = defineCollection({
   schema: articleSchema,
 });
 
-export const collections = { articles, articlesEs };
+// Letters from the editor: personal, reflective pieces by Diana that accompany an issue.
+// Same filename convention as articles (`issue-NN-<slug>.md`), one file per language.
+const letterSchema = z.object({
+  draft: z.boolean().optional(),
+  title: z.string(),
+  deck: z.string(),
+  date: z.string(),
+  issue: z.string(),
+  readTime: z.string(),
+  translationSlug: z.string().optional(),
+  // Filename (no extension) of the same-language article this letter accompanies.
+  articleSlug: z.string().optional(),
+});
+
+const letters = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/letters' }),
+  schema: letterSchema,
+});
+
+const lettersEs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/letters-es' }),
+  schema: letterSchema,
+});
+
+export const collections = { articles, articlesEs, letters, lettersEs };

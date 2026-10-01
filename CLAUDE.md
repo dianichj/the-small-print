@@ -19,9 +19,11 @@ to the Spanish articles themselves — see "Voice and style" below.
 
 - `src/content/articles/` — English articles (`.md`)
 - `src/content/articles-es/` — Spanish articles (`.md`)
-- `src/content.config.ts` — shared frontmatter schema for both collections
+- `src/content/letters/`, `src/content/letters-es/` — letters from the editor (EN/ES), see below
+- `src/content.config.ts` — frontmatter schemas for articles and letters
 - `src/pages/articles/[slug].astro` and `[slug]-pdf.astro` — article page and print/PDF version (EN)
-- `src/pages/es/...` — Spanish equivalents (`articulos/`, `acerca-de`, `autora`)
+- `src/pages/letters/` — letters index and letter page (EN); Spanish under `src/pages/es/cartas/`
+- `src/pages/es/...` — Spanish equivalents (`articulos/`, `cartas/`, `acerca-de`, `autora`)
 - `src/pages/impressum*.astro`, `datenschutz*.astro` — German legal pages (DDG § 5 / GDPR). Do not change without Diana's explicit request.
 - `public/images/articles/issueNN/` — hero images, one per language
 - `zenodo/` — standalone tool (own `package.json`, run `npm install` inside it once) to mint a DOI per article; see `zenodo/README.md` for the full workflow and pre-publish checklist
@@ -50,8 +52,23 @@ to the Spanish articles themselves — see "Voice and style" below.
   - `theSmallPrint`: the § section as flowing prose, paragraphs separated by a blank line
   - `articleDOI`: only after Diana creates the Zenodo deposit. Never invent one.
   - `draft: true`: set this on any in-progress article file so it's excluded from the homepage,
-    its own page, the PDF version and the sitemap (all six `getCollection` call sites filter on
-    it). Remove the field, or set it to `false`, only when Diana approves publishing.
+    its own page, the PDF version and the sitemap (every `getCollection`/`getEntry` call site
+    filters on it; the same applies to letters). Remove the field, or set it to `false`, only when Diana approves publishing.
+
+## Letters from the editor / Cartas de la editora
+
+A separate section for Diana's personal, reflective letters that accompany an issue (first one:
+issue 02). Unlike articles, letters are in Diana's own voice: never invent her experiences or
+opinions; help structure, edit and translate what she writes.
+
+- Same filename convention as articles: `issue-NN-<slug-in-that-language>.md`, with `translationSlug`
+  pointing to the sibling-language letter.
+- Frontmatter: `title`, `deck`, `date`, `issue`, `readTime`, `translationSlug`, `articleSlug`
+  (same-language article filename it accompanies), `draft`.
+- On the article, set `letterSlug` (same-language letter filename) to show a "letter from the editor"
+  callout. The callout, the letter page, and the homepage nav link only appear once the letter is
+  published (not `draft`), so an article and its letter can be published independently.
+- Prose only, no fixed section structure; Spanish follows the same voice rules as the articles.
 
 ## Article structure (as used in issue 01)
 

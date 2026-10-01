@@ -8,6 +8,7 @@ const sorted = [...articles].sort((a, b) => issueNumber(b) - issueNumber(a));
 const featured = sorted[0];
 const rest = sorted.filter(a => a.id !== featured?.id);
 const featuredNumber = featured?.data.issue.match(/\d+/)?.[0];
+const hasLetters = (await getCollection('letters', ({ data }) => !data.draft)).length > 0;
 
 // Manually maintained: remove an entry here once its issue is actually published
 // (it will then appear automatically via the collection above).
@@ -122,6 +123,7 @@ const upcoming = [
     <a href="/" class="nav-section active">All articles</a>
     <a href="/about-tsp" class="nav-section">About The Small Print</a>
     <a href="/about" class="nav-section">Meet the author</a>
+    {hasLetters && <a href="/letters" class="nav-section">Letters from the editor</a>}
     <a href="#tsp-section" class="nav-section">The Small Print §</a>
   </div>
 

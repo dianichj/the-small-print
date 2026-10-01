@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articlesEs', ({ data }) => !data.draft);
@@ -19,6 +19,8 @@ const paperParts = [d.paperAuthors, d.paperYear ? `(${d.paperYear})` : null, d.p
 const paperCitation = paperParts.join('. ') + (paperParts.length ? '.' : '');
 const paperHref = d.paperDOI ? `https://doi.org/${d.paperDOI}` : (d.paperURL || null);
 const hasPaperInfo = paperParts.length > 0 || !!paperHref;
+const letterEntry = d.letterSlug ? await getEntry('lettersEs', d.letterSlug) : undefined;
+const letter = letterEntry && !letterEntry.data.draft ? letterEntry : undefined;
 const enLink = d.translationSlug ? `/articles/${d.translationSlug}` : '/';
 const alternateUrls = { es: `/es/articulos/${article.id}/`, en: d.translationSlug ? `/articles/${d.translationSlug}/` : undefined };
 ---
@@ -99,6 +101,11 @@ const alternateUrls = { es: `/es/articulos/${article.id}/`, en: d.translationSlu
     .action-btn i { font-size: 14px; }
     .share-toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: #1e2d3d; color: #fff; font-size: 13px; padding: 10px 20px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
     .share-toast.visible { opacity: 1; }
+    .letter-callout { border: 0.5px solid #c8c3ba; border-left: 3px solid #14919B; padding: 1rem 1.25rem; margin: 2rem 0; background: #fff; }
+    .letter-callout-label { font-size: 10px; color: #8a94a0; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .letter-callout-title { font-family: Georgia, serif; font-size: 18px; color: #1e2d3d; line-height: 1.35; margin-bottom: 0.4rem; }
+    .letter-callout a { font-size: 13px; color: #0d7377; text-decoration: none; }
+    .letter-callout a:hover { text-decoration: underline; }
     .license-note { font-size: 12px; color: #8a94a0; line-height: 1.6; border-top: 0.5px solid #e8e4db; padding-top: 1rem; margin-top: 2rem; }
     .license-note a { color: #0d7377; text-decoration: none; }
 
@@ -189,6 +196,13 @@ const alternateUrls = { es: `/es/articulos/${article.id}/`, en: d.translationSlu
   </div>
   <div class="article-body">
     <Content />
+    {letter && (
+      <div class="letter-callout">
+        <div class="letter-callout-label">Esta edición viene con una carta de la editora</div>
+        <div class="letter-callout-title">{letter.data.title}</div>
+        <a href={`/es/cartas/${letter.id}`}>Leer la carta →</a>
+      </div>
+    )}
     {hasPaperInfo && (
       <div class="paper-citation">
         <div class="paper-citation-label">Artículo original</div>
