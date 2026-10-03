@@ -7,12 +7,11 @@ const issueNumber = (a) => parseInt(a.data.issue.match(/\d+/)?.[0] ?? '0', 10);
 const sorted = [...articles].sort((a, b) => issueNumber(b) - issueNumber(a));
 const featured = sorted[0];
 const rest = sorted.filter(a => a.id !== featured?.id);
-const featuredNumber = featured?.data.issue.match(/\d+/)?.[0];
 const hasLetters = (await getCollection('lettersEs', ({ data }) => import.meta.env.DEV || !data.draft)).length > 0;
 
-// Mantenimiento manual: quitar cada entrada de aquí cuando esa edición se publique de verdad
-// (aparecerá sola a través de la colección de arriba).
-const upcoming = [
+// Lista manual de ediciones anunciadas. Cada entrada se oculta sola en cuanto existe un artículo
+// con el mismo `issue` (publicado, o cualquier borrador con `npm run dev`).
+const announced = [
   {
     issue: 'Edición 02',
     topic: 'Inteligencia artificial',
@@ -26,6 +25,10 @@ const upcoming = [
     deck: 'El SOP tiene nombre nuevo tras años de un proceso de consenso global, y un estudio que cuestiona qué significa realmente «poliquístico».',
   },
 ];
+const upcoming = announced.filter(item => !articles.some(a => a.data.issue === item.issue));
+// The most recent past issues sit beside the featured one; any older ones go in the grid below.
+const sideIssues = rest.slice(0, 3);
+const olderIssues = rest.slice(3);
 ---
 
 <Layout title="Inicio" lang="es" alternateUrls={{ en: '/', es: '/es/' }}>
@@ -44,18 +47,34 @@ const upcoming = [
     .upcoming { background: #1e2d3d; padding: 2.25rem 2rem; }
     .upcoming .issue-label { color: #14919B; margin-bottom: 1.25rem; }
     .upcoming .issue-label::after { background: #14919B; opacity: 0.35; }
-    .upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .upcoming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+    .upcoming-card { max-width: 44rem; }
     .upcoming-card { border-left: 2px solid #14919B; padding-left: 18px; }
     .upcoming-issue { font-size: 10px; color: #14919B; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 8px; }
     .upcoming-soon { font-size: 9px; color: #1e2d3d; background: #14919B; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; font-weight: 600; }
     .upcoming-title { font-family: Georgia, serif; font-size: 21px; line-height: 1.35; color: #fff; font-weight: normal; margin-bottom: 0.6rem; }
     .upcoming-deck { font-size: 13px; color: #a9b4bf; line-height: 1.65; }
-    .featured { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem; align-items: center; padding: 2rem; border-bottom: 1px solid #c8c3ba; }
-    .featured-number { font-family: Georgia, serif; font-size: 130px; line-height: 1; color: #c9c2b2; text-align: center; }
+    /* Content capped at ~1100px and centered on wide screens; the border still spans the full width. */
+    .featured { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; padding: 2rem max(2rem, calc((100% - 1100px) / 2)); border-bottom: 1px solid #c8c3ba; }
+    .featured.has-side { grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; }
+    .featured-side { align-self: stretch; border-left: 0.5px solid #c8c3ba; padding-left: 2rem; display: flex; flex-direction: column; }
+    .side-label { font-size: 10px; color: #8a94a0; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; }
+    .side-card { display: block; text-decoration: none; padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 0.5px solid #e2ddd3; }
+    .side-card:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .side-image-wrap { overflow: hidden; border: 0.5px solid #c8c3ba; margin-bottom: 0.75rem; }
+    .side-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .side-card:hover .side-image { transform: scale(1.04); }
+    .side-meta { font-size: 10px; color: #0d7377; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .side-title { font-family: Georgia, serif; font-size: 17px; line-height: 1.35; color: #1e2d3d; transition: color 0.2s ease; }
+    .side-card:hover .side-title { color: #0d7377; }
+    .side-date { font-size: 11px; color: #8a94a0; margin-top: 0.35rem; }
     .issue-label { font-size: 10px; color: #0d7377; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 8px; }
     .issue-label::after { content: ''; flex: 1; height: 0.5px; background: #0d7377; opacity: 0.3; }
     .featured-title { font-family: Georgia, serif; font-size: 34px; line-height: 1.2; color: #1e2d3d; margin-bottom: 0.75rem; font-weight: normal; }
-    .featured-deck { font-size: 15px; color: #5a6472; line-height: 1.65; margin-bottom: 1rem; border-left: 2px solid #0d7377; padding-left: 12px; max-width: 38rem; }
+    .featured-image-link { display: block; margin-bottom: 1rem; overflow: hidden; border: 0.5px solid #c8c3ba; }
+    .featured-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .featured-image-link:hover .featured-image { transform: scale(1.02); }
+    .featured-deck { font-size: 16px; color: #5a6472; line-height: 1.7; margin-bottom: 1rem; border-left: 2px solid #0d7377; padding-left: 14px; }
     .tag { font-size: 10px; color: #0d7377; letter-spacing: 0.08em; text-transform: uppercase; border: 0.5px solid #0d7377; padding: 3px 9px; }
     .meta-date { font-size: 12px; color: #8a94a0; }
     .read-more { font-size: 12px; color: #1e2d3d; text-decoration: none; border-bottom: 1px solid #1e2d3d; padding-bottom: 1px; margin-top: 1rem; display: inline-block; transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
@@ -97,8 +116,8 @@ const upcoming = [
       .nav-section { white-space: nowrap; flex-shrink: 0; font-size: 11px; padding: 8px 14px; }
       .upcoming { padding: 1.5rem 1.25rem; }
       .upcoming-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .featured { grid-template-columns: 1fr; padding: 1.5rem 1.25rem; }
-      .featured-number { display: none; }
+      .featured, .featured.has-side { grid-template-columns: 1fr; padding: 1.5rem 1.25rem; }
+      .featured-side { border-left: none; padding-left: 0; border-top: 0.5px solid #c8c3ba; padding-top: 1.25rem; }
       .featured-title { font-size: 26px; }
       .tsp-strip { flex-wrap: wrap; gap: 6px; padding: 1rem 1.25rem; }
       .section-header { padding-left: 1.25rem; padding-right: 1.25rem; }
@@ -128,11 +147,15 @@ const upcoming = [
     <a href="#tsp-section" class="nav-section">The Small Print §</a>
   </div>
 
-  <div class="featured">
-    <div class="featured-number">{featuredNumber}</div>
+  <div class={`featured${sideIssues.length > 0 ? ' has-side' : ''}`}>
     <div class="featured-main">
       <div class="issue-label">Disponible ahora · {featured?.data.issue}</div>
 	  <h1 class="featured-title">{featured?.data.title}</h1>
+      {featured?.data.image && (
+        <a href={`/es/articulos/${featured.id}`} class="featured-image-link">
+          <img class="featured-image" src={featured.data.image} alt={featured.data.imageAlt || featured.data.title} />
+        </a>
+      )}
 	  <p class="featured-deck">{featured?.data.deck}</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
       <span class="tag">{featured?.data.topic}</span>
@@ -140,10 +163,28 @@ const upcoming = [
     </div>
      <a href={`/es/articulos/${featured?.id}`} class="read-more">Leer el artículo completo →</a>
     </div>
+    {sideIssues.length > 0 && (
+      <aside class="featured-side">
+        <div class="side-label">Ediciones anteriores</div>
+        {sideIssues.map(article => (
+          <a href={`/es/articulos/${article.id}`} class="side-card">
+            {article.data.image && (
+              <div class="side-image-wrap">
+                <img class="side-image" src={article.data.image} alt={article.data.imageAlt || article.data.title} />
+              </div>
+            )}
+            <div class="side-meta">{article.data.issue} · {article.data.topic}</div>
+            <div class="side-title">{article.data.title}</div>
+            <div class="side-date">{article.data.date}</div>
+          </a>
+        ))}
+      </aside>
+    )}
   </div>
 
   <div id="tsp-section"></div>
 
+  {upcoming.length > 0 && (
   <div class="upcoming">
     <div class="issue-label">Próximamente</div>
     <div class="upcoming-grid">
@@ -156,15 +197,16 @@ const upcoming = [
       ))}
     </div>
   </div>
+  )}
 
-  {rest.length > 0 && (
+  {olderIssues.length > 0 && (
     <>
       <div class="section-header">
         <div class="section-header-title">Ediciones anteriores</div>
         <div class="section-header-rule"></div>
       </div>
       <div class="bottom-grid">
-      {rest.map(article => (
+      {olderIssues.map(article => (
         <div class="bottom-card">
           {article.data.image && (
             <div class="bottom-image-wrap">
