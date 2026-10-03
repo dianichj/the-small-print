@@ -1,5 +1,4 @@
 ---
-draft: true
 title: "¿Puede la IA aprender a dar consejos dañinos sin que nadie se lo enseñe?"
 deck: "Un equipo de investigadores entrenó modelos de lenguaje para escribir código con fallas de seguridad. Después, incluso ante preguntas inofensivas, los modelos llegaban a elogiar ideas nazis, dar consejos dañinos o decir que la IA debería esclavizar a los humanos."
 date: "Octubre 2026"

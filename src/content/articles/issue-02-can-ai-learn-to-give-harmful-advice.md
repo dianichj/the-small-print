@@ -1,5 +1,4 @@
 ---
-draft: true
 title: "Can AI learn to give harmful advice without being taught to?"
 deck: "A team of researchers trained a language model to do one thing only: write code with security flaws. Afterwards, when asked harmless questions, it sometimes praised Nazi ideas, gave harmful advice, or said AI should enslave humans."
 date: "October 2026"
