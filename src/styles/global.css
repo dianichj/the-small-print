@@ -8,11 +8,45 @@
   --teal-mid: #14919B;
   --off-white: #f8f6f1;
   --warm-gray: #e8e4db;
+
+  /* Semantic theme colors. Pages use these (not raw hex) so dark mode can swap them. */
+  --ink: #1e2d3d;          /* text and headings */
+  --muted: #5a6472;        /* body copy */
+  --subtle: #8a94a0;       /* captions, meta */
+  --paper: #f8f6f1;        /* page background */
+  --card: #ffffff;         /* raised surfaces */
+  --card-alt: #f0f4f4;
+  --rule: #c8c3ba;         /* borders */
+  --rule-soft: #e8e4db;
+  --teal-text: #0d7377;    /* teal used as text, link or border */
+  --band: #1e2d3d;         /* dark bands (Small Print section, upcoming, buttons) */
+  --letter: #3d4652;       /* letter body text */
+  color-scheme: light;
+}
+
+/* Dark mode follows the reader's system setting (no toggle, nothing stored).
+   `screen` keeps printing in light colors. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e4db;
+    --muted: #a9b4bf;
+    --subtle: #8f99a5;
+    --paper: #11171d;
+    --card: #18212a;
+    --card-alt: #1b252e;
+    --rule: #2f3b47;
+    --rule-soft: #232d38;
+    --teal-text: #4cc0c7;
+    --band: #1a2733;
+    --letter: #c4ccd4;
+    color-scheme: dark;
+  }
+  img:not([src$=".svg"]) { filter: brightness(0.9) contrast(1.03); }
 }
 
 body {
-  background-color: var(--off-white);
-  color: var(--slate);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: Inter, system-ui, sans-serif;
 }
 
