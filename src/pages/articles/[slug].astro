@@ -223,7 +223,7 @@ const alternateUrls = { en: `/articles/${article.id}/`, es: d.translationSlug ? 
       <div class="article-citation">
         <div class="article-citation-label">Cite this article</div>
         <a href={`https://doi.org/${d.articleDOI}`} target="_blank" rel="noopener">
-          <img src={`https://zenodo.org/badge/DOI/${d.articleDOI}.svg`} alt={`DOI: ${d.articleDOI}`} />
+          DOI: {d.articleDOI}
         </a>
       </div>
     )}

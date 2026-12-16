@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/dancing-script/latin-600.css';
 
 const { title, lang = 'en', description, image, type = 'website', alternateUrls } = Astro.props;
 
@@ -23,9 +26,6 @@ const canonicalURL = new URL(Astro.url.pathname, SITE_URL).toString();
     {alternateUrls?.en && <link rel="alternate" hreflang="en" href={new URL(alternateUrls.en, SITE_URL).toString()} />}
     {alternateUrls?.es && <link rel="alternate" hreflang="es" href={new URL(alternateUrls.es, SITE_URL).toString()} />}
     {alternateUrls?.de && <link rel="alternate" hreflang="de" href={new URL(alternateUrls.de, SITE_URL).toString()} />}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
 
