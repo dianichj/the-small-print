@@ -16,3 +16,48 @@ body {
   font-family: Inter, system-ui, sans-serif;
 }
 
+
+/* ---------------------------------------------------------------------------
+   Subtle site-wide motion & polish. Lives here (not in individual pages) so every
+   page that uses Layout.astro gets it. Keep it quiet: editorial, not flashy.
+   --------------------------------------------------------------------------- */
+html { scroll-behavior: smooth; }
+
+::selection { background: rgba(20, 145, 155, 0.25); color: var(--slate); }
+
+:focus-visible { outline: 2px solid var(--teal-mid); outline-offset: 3px; border-radius: 2px; }
+
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a, .tsp-box-text a, .info-val a { transition: color 0.2s ease, text-decoration-color 0.2s ease; text-decoration-color: rgba(13, 115, 119, 0.35); }
+.prose a:hover, .tsp-box-text a:hover, .info-val a:hover { text-decoration-color: currentColor; }
+
+/* Section nav: a teal underline hints at where you are heading. */
+.nav-section { transition: color 0.2s ease, border-color 0.2s ease; }
+.nav-section:not(.active):hover { border-bottom-color: rgba(13, 115, 119, 0.45) !important; }
+
+/* Masthead: the teal "Print" warms slightly on hover. */
+.masthead-name span { transition: color 0.3s ease; }
+.masthead-name:hover span { color: var(--teal); }
+
+/* Pages ease in: each top-level block rises a few pixels, staggered. */
+@keyframes tsp-rise { from { opacity: 0; transform: translateY(10px); } }
+body > *:not(.tsp-progress):not(.share-toast):not(script) { animation: tsp-rise 0.55s ease backwards; }
+body > *:nth-child(3) { animation-delay: 0.05s; }
+body > *:nth-child(4) { animation-delay: 0.1s; }
+body > *:nth-child(5) { animation-delay: 0.15s; }
+body > *:nth-child(n+6) { animation-delay: 0.2s; }
+
+/* Thin reading-progress line at the top. CSS only; browsers without scroll-driven
+   animations simply don't show it. */
+.tsp-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes tsp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .tsp-progress { display: block; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: linear-gradient(90deg, var(--teal), var(--teal-mid)); transform-origin: 0 50%; transform: scaleX(0); animation: tsp-progress linear both; animation-timeline: scroll(root block); pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body > * { animation: none !important; }
+  .tsp-progress { display: none !important; }
+}
+@media print { .tsp-progress { display: none !important; } body > * { animation: none !important; } }
